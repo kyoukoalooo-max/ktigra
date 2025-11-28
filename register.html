@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  <script defer src="ui.js"></script> 
+
+   <title>Регистрация — K‑TIGRA</title>
+
+</head>
+<body>
+
+<header class="topbar">
+    <div class="container topbar__in">
+      <a class="brand" href="index.html" aria-label="K‑TIGRA">
+        <span class="brand__logo">KT</span>
+        <span class="brand__text">K‑TIGRA</span>
+      </a>
+      <nav class="nav" aria-label="Основное меню">
+        <button class="burger" aria-label="Открыть меню" aria-expanded="false">☰</button>
+        <div class="nav__links">
+          <a href="index.html">Главная</a>
+          <a href="menu.html">Меню</a>
+          <a href="gallery.html">Галерея</a>
+          <a href="register.html" class="is-active">Регистрация</a>
+          <a href="contacts.html">Контакты</a>
+        </div>
+       </nav>
+       <a class="nav__search" href="#search" aria-label="Поиск">🔍</a>
+    </div>
+</header>
+
+<main class="container pad-top">
+    <h1>Регистрация</h1>
+    <form class="form color" action="index.html" method="get">
+      <div class="form__row">
+        <label>Имя<input type="text" name="name" required></label>
+      </div>
+      <div class="form__row">
+        <label>Фамилия<input type="text" name="surname" required></label>
+      </div>
+      <div class="form__row">
+        <label>Email<input type="email" name="email" required></label>
+      </div>
+      <div class="form__row">
+        <label>Телефон<input type="tel" name="phone" placeholder="+7 900 000-00-00"></label>
+      </div>
+      <div class="form__row">
+        <label>Пароль<input type="password" name="pass" required></label>
+        <label>Повтор пароля<input type="password" name="pass2" required></label>
+      </div>
+      <label class="chk"><input type="checkbox" required> Согласен с обработкой данных</label>
+      <button class="btn btn--filled" type="submit">Зарегистрироваться</button>
+    </form>
+</main>
+
+<footer class="footer">
+  <div class="container foot__grid">
+    <div class="brand brand--foot"><span class="brand__logo">KT</span><span class="brand__text">K‑TIGRA</span></div>
+      <nav class="foot__nav">
+        <a href="index.html">Главная</a>
+        <a href="menu.html">Меню</a>
+        <a href="gallery.html">Галерея</a>
+        <a href="register.html">Регистрация</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+    <div class="foot__info"><p>+7 900 000‑00‑00</p><p>hello@k‑tigra.ru</p></div>
+  </div>
+</footer>
+
+</body>
+</html>

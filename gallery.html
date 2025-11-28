@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="ui.js"></script>
+  <title>K-TIGRA — галерея</title>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar__in">
+    <a class="brand" href="index.html">
+      <span class="brand__logo">KT</span>
+      <span class="brand__text">K-TIGRA</span>
+    </a>
+    <nav class="nav">
+      <button class="burger" aria-expanded="false">☰</button>
+      <div class="nav__links">
+        <a href="index.html">Главная</a>
+        <a href="menu.html">Меню</a>
+        <a href="gallery.html" class="is-active">Галерея</a>
+        <a href="register.html">Регистрация</a>
+        <a href="contacts.html">Контакты</a>
+      </div>
+    </nav>
+    <a class="nav__search" href="#search" aria-label="Поиск">🔍</a>
+  </div>
+</header>
+
+<main class="pad-top">
+  <section class="gallery-head">
+    <div class="container">
+      <h1 class="hash">#ГАЛЕРЕЯ</h1>
+      <p>Атмосфера K-TIGRA: кухня открытого огня, любимые блюда и вечера с музыкой.</p>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <div class="container">
+      <div class="gal-controls">
+        <button class="chip is-on" data-filter="all">Все</button>
+        <button class="chip" data-filter="food">Блюда</button>
+        <button class="chip" data-filter="drinks">Напитки</button>
+        <button class="chip" data-filter="interior">Интерьер</button>
+        <button class="chip" data-filter="people">Гости</button>
+      </div>
+
+      <div class="gal-list">
+        <figure class="gal-item food"><img src="img/kimbap.jpg" alt=""><figcaption>Кимпаб</figcaption></figure>
+        <figure class="gal-item food"><img src="img/misoram.jpg" alt=""><figcaption>Мисо-рамен</figcaption></figure>
+        <figure class="gal-item drinks"><img src="img/lemonadde.jpg" alt=""><figcaption>Юдзу-лимонад</figcaption></figure>
+        <figure class="gal-item interior"><img src="img/kitchen.jpg" alt=""><figcaption>Открытая кухня</figcaption></figure>
+        <figure class="gal-item people"><img src="img/chef.jpg" alt=""><figcaption>Шеф у гриля</figcaption></figure>
+        <figure class="gal-item food"><img src="img/gangan.jpg" alt=""><figcaption>Курица ганган</figcaption></figure>
+        <figure class="gal-item interior"><img src="img/ramen.jpg" alt=""><figcaption>Зал вечером</figcaption></figure>
+        <figure class="gal-item drinks"><img src="img/tee.jpg" alt=""><figcaption>Бабл-ти</figcaption></figure>
+        <figure class="gal-item people"><img src="img/guest.jpg" alt=""><figcaption>Гости K-TIGRA</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container foot__grid">
+    <div class="brand brand--foot"><span class="brand__logo">KT</span><span class="brand__text">K-TIGRA</span></div>
+    <nav class="foot__nav">
+        <a href="index.html">Главная</a>
+        <a href="menu.html">Меню</a>
+        <a href="gallery.html">Галерея</a>
+        <a href="register.html">Регистрация</a>
+        <a href="contacts.html">Контакты</a>
+    </nav>
+    <div class="foot__info"><p>+7 900 000-00-00</p><p>hello@k-tigra.ru</p></div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.chip').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.chip').forEach(b=>b.classList.remove('is-on'));
+      btn.classList.add('is-on');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.gal-item').forEach(it=>{
+        it.style.display = (f==='all'||it.classList.contains(f)) ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  <script src="https://api-maps.yandex.ru/2.1/?apikey=2787e982-df20-45e2-9a64-195c8473be09&lang=ru_RU"></script>
+  <script defer src="ui.js"></script>
+   <title>Контакты — K‑TIGRA</title>
+ 
+</head>
+<body>
+
+<header class="topbar">
+    <div class="container topbar__in">
+      <a class="brand" href="index.html" aria-label="K‑TIGRA">
+        <span class="brand__logo">KT</span>
+        <span class="brand__text">K‑TIGRA</span>
+      </a>
+      <nav class="nav" aria-label="Основное меню">
+        <button class="burger" aria-label="Открыть меню" aria-expanded="false">☰</button>
+        <div class="nav__links">
+          <a href="index.html">Главная</a>
+          <a href="menu.html">Меню</a>
+          <a href="gallery.html">Галерея</a>
+          <a href="register.html">Регистрация</a>
+          <a href="contacts.html" class="is-active">Контакты</a>
+        </div>
+       </nav>
+       <a class="nav__search" href="#search" aria-label="Поиск">🔍</a>
+    </div>
+</header>
+
+<main class="container pad-top">
+    <h1>Контакты</h1>
+    <div class="cards2">
+      <div class="card">
+        <h4>Мы на связи</h4>
+        <p>Ежедневно 11:00–23:00</p>
+        <p>Тел.: +7 900 000‑00‑00</p>
+        <p>Email: hello@k‑tigra.ru</p>
+        <p>Адрес: ул. Тигровая, 7</p>
+      </div>
+    <div class="card">
+      <h4>Соцсети</h4>
+      <p><a href="#">VK</a> • <a href="#">Telegram</a> • <a href="#">YouTube</a></p>
+    </div>
+    </div>
+
+    <h2>Как добраться</h2>
+    <div id="y-map" style="width:100%;height:360px;border-radius:16px;overflow:hidden;border:3px solid #1F5AFF"></div>
+</main>
+
+<footer class="footer">
+<div class="container foot__grid">
+<div class="brand brand--foot"><span class="brand__logo">KT</span><span class="brand__text">K‑TIGRA</span></div>
+<nav class="foot__nav">
+  <a href="index.html">Главная</a>
+  <a href="menu.html">Меню</a>
+  <a href="gallery.html">Галерея</a>
+  <a href="register.html">Регистрация</a>
+  <a href="contacts.html">Контакты</a>
+</nav>
+<div class="foot__info"><p>+7 900 000‑00‑00</p><p>hello@k‑tigra.ru</p></div>
+</div>
+</footer>
+
+<script>
+  const COORDS = [43.114667, 131.876034];
+  const ADDRESS = 'ул. Тигровая, 7, Владивосток';
+  function initMap() {
+    const map = new ymaps.Map('y-map', {
+      center: COORDS,
+      zoom: 16,
+      controls: ['zoomControl', 'fullscreenControl']
+    });
+    const placemark = new ymaps.Placemark(
+      COORDS,
+      { balloonContentHeader: 'K-TIGRA', balloonContentBody: ADDRESS, hintContent: ADDRESS },
+      { preset: 'islands#orangeIcon' }
+    );
+    map.geoObjects.add(placemark);
+    map.behaviors.disable('scrollZoom');
+  }
+  if (window.ymaps) ymaps.ready(initMap);
+</script>
+
+</body>
+</html>
